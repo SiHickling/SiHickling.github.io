@@ -2,7 +2,14 @@
 <html lang="en"><head>
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1"><!-- Begin Jekyll SEO tag v2.9.1 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    // Apply the reader's saved light/dark choice before the page draws, to avoid a flash
+    try {
+      var theme = localStorage.getItem("theme");
+      if (theme === "light" || theme === "dark") document.documentElement.setAttribute("data-theme", theme);
+    } catch (e) {}
+  </script><!-- Begin Jekyll SEO tag v2.9.1 -->
 <title>Simon Hickling | Independent IT architecture notes from Yorkshire - on legacy modernisation, event-driven systems, and value for money in technology.</title>
 <meta name="generator" content="Jekyll v4.4.1" />
 <meta property="og:title" content="Simon Hickling" />
@@ -33,7 +40,34 @@
         </label>
 
         <div class="trigger"><a class="page-link" href="/blog/">Blog</a><a class="page-link" href="/about/">About</a></div>
-      </nav></div>
+      </nav><button class="theme-toggle" type="button" aria-label="Switch between light and dark mode" title="Switch between light and dark mode">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M1.5 12H4M20 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+    </button>
+    <script>
+      (function () {
+        var button = document.querySelector(".theme-toggle");
+        var root = document.documentElement;
+        function current() {
+          var chosen = root.getAttribute("data-theme");
+          if (chosen) return chosen;
+          return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        function updateLabel() {
+          var text = current() === "dark" ? "Switch to light mode" : "Switch to dark mode";
+          button.setAttribute("aria-label", text);
+          button.setAttribute("title", text);
+        }
+        updateLabel();
+        button.addEventListener("click", function () {
+          var next = current() === "dark" ? "light" : "dark";
+          root.setAttribute("data-theme", next);
+          try { localStorage.setItem("theme", next); } catch (e) {}
+          updateLabel();
+        });
+      })();
+    </script>
+  </div>
 </header>
 <main class="page-content" aria-label="Content">
       <div class="wrapper">

@@ -654,13 +654,14 @@ table td {
   --accent-strong: #1d3f34;
   --rule: #e3dfd6;
   --code-bg: #f1eee7;
+  color-scheme: light;
   --serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme=light]) {
     --bg: #1a1b19;
     --text: #e7e4dd;
     --muted: #a39e94;
@@ -668,8 +669,20 @@ table td {
     --accent-strong: #b5dccb;
     --rule: #34352f;
     --code-bg: #24251f;
+    color-scheme: dark;
   }
 }
+:root[data-theme=dark] {
+  --bg: #1a1b19;
+  --text: #e7e4dd;
+  --muted: #a39e94;
+  --accent: #8fc3ae;
+  --accent-strong: #b5dccb;
+  --rule: #34352f;
+  --code-bg: #24251f;
+  color-scheme: dark;
+}
+
 html {
   -webkit-text-size-adjust: 100%;
 }
@@ -940,6 +953,56 @@ table tr:nth-child(even) {
   font-size: 1rem;
   color: var(--text);
   margin-bottom: 0.4rem;
+}
+
+.theme-toggle {
+  float: right;
+  margin: 14px 1.25rem 0 0;
+  padding: 4px;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  line-height: 0;
+}
+.theme-toggle:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.theme-toggle svg {
+  width: 20px;
+  height: 20px;
+}
+.theme-toggle .icon-sun {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) .theme-toggle .icon-sun {
+    display: inline;
+  }
+  :root:not([data-theme=light]) .theme-toggle .icon-moon {
+    display: none;
+  }
+}
+:root[data-theme=dark] .theme-toggle .icon-sun {
+  display: inline;
+}
+:root[data-theme=dark] .theme-toggle .icon-moon {
+  display: none;
+}
+
+@media screen and (max-width: 600px) {
+  .theme-toggle {
+    margin-right: 48px;
+  }
 }
 
 /*# sourceMappingURL=main.css.map */
