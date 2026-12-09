@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    // Apply the reader's saved light/dark choice before the page draws, to avoid a flash
+    try {
+      var theme = localStorage.getItem("theme");
+      if (theme === "light" || theme === "dark") document.documentElement.setAttribute("data-theme", theme);
+    } catch (e) {}
+  </script><!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>The happy path leads to joy | Simon Hickling</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="The happy path leads to joy" />
+<meta name="author" content="Simon Hickling" />
+<meta property="og:locale" content="en_GB" />
+<meta name="description" content="Anyone who has worked on a large IT project will recognise a meeting like this one. The process hasn’t been built yet. Nothing runs end to end. And the room is deep in a discussion about what should happen when a claim comes in on the same day the policy is cancelled, for a car that is sold mid-term." />
+<meta name="twitter:description" property="og:description" content="Anyone who has worked on a large IT project will recognise a meeting like this one. The process hasn’t been built yet. Nothing runs end to end. And the room is deep in a discussion about what should happen when a claim comes in on the same day the policy is cancelled, for a car that is sold mid-term." />
+<link rel="canonical" href="https://simon.hickling.me/blog/2026/12/09/the-happy-path-leads-to-joy/" />
+<meta property="og:url" content="https://simon.hickling.me/blog/2026/12/09/the-happy-path-leads-to-joy/" />
+<meta property="og:site_name" content="Simon Hickling" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-09T00:00:00+00:00" />
+<meta property="article:modified_time" content="2026-12-09T00:00:00+00:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="The happy path leads to joy" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Simon Hickling"},"dateModified":"2026-12-09T00:00:00+00:00","datePublished":"2026-12-09T00:00:00+00:00","description":"Anyone who has worked on a large IT project will recognise a meeting like this one. The process hasn’t been built yet. Nothing runs end to end. And the room is deep in a discussion about what should happen when a claim comes in on the same day the policy is cancelled, for a car that is sold mid-term.","headline":"The happy path leads to joy","mainEntityOfPage":{"@type":"WebPage","@id":"https://simon.hickling.me/blog/2026/12/09/the-happy-path-leads-to-joy/"},"url":"https://simon.hickling.me/blog/2026/12/09/the-happy-path-leads-to-joy/"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/assets/main.css"><link type="application/atom+xml" rel="alternate" href="https://simon.hickling.me/feed.xml" title="Simon Hickling" /><script data-goatcounter="https://sihickling.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></head>
+<body><header class="site-header" role="banner">
+
+  <div class="wrapper"><a class="site-title" rel="author" href="/">Simon Hickling</a><nav class="site-nav">
+        <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+        <label for="nav-trigger">
+          <span class="menu-icon">
+            <svg viewBox="0 0 18 15" width="18px" height="15px">
+              <path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"/>
+            </svg>
+          </span>
+        </label>
+
+        <div class="trigger"><a class="page-link" href="/blog/">Blog</a><a class="page-link" href="/about/">About</a></div>
+      </nav><button class="theme-toggle" type="button" aria-label="Switch between light and dark mode" title="Switch between light and dark mode">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M1.5 12H4M20 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+    </button>
+    <script>
+      (function () {
+        var button = document.querySelector(".theme-toggle");
+        var root = document.documentElement;
+        function current() {
+          var chosen = root.getAttribute("data-theme");
+          if (chosen) return chosen;
+          return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        function updateLabel() {
+          var text = current() === "dark" ? "Switch to light mode" : "Switch to dark mode";
+          button.setAttribute("aria-label", text);
+          button.setAttribute("title", text);
+        }
+        updateLabel();
+        button.addEventListener("click", function () {
+          var next = current() === "dark" ? "light" : "dark";
+          root.setAttribute("data-theme", next);
+          try { localStorage.setItem("theme", next); } catch (e) {}
+          updateLabel();
+        });
+      })();
+    </script>
+  </div>
+</header>
+<main class="page-content" aria-label="Content">
+      <div class="wrapper">
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">The happy path leads to joy</h1>
+    <p class="post-meta">
+      <time class="dt-published" datetime="2026-12-09T00:00:00+00:00" itemprop="datePublished">9 December 2026
+      </time>
+    </p>
+  </header>
+
+  <div class="post-content e-content" itemprop="articleBody">
+    <p>Anyone who has worked on a large IT project will recognise a meeting like this one. The process hasn’t been built yet. Nothing runs end to end. And the room is deep in a discussion about what should happen when a claim comes in on the same day the policy is cancelled, for a car that is sold mid-term.</p>
+
+<p>It’s a real case. It might even happen. But it’s being designed before the system can handle the case that happens thousands of times a day.</p>
+
+<p>I prefer the opposite approach: get the happy path working first.</p>
+
+<h2 id="what-happy-path-first-means">What “happy path first” means</h2>
+
+<p>Every process has a main route: the one most cases take when nothing unusual happens. In most processes I’ve worked on, that route carries the large majority of the volume. Happy path first means building that route end to end, through every system it touches, before putting serious effort into the exceptions.</p>
+
+<p>This isn’t a new idea. You’ll hear it called a walking skeleton, a steel thread or a tracer bullet. But it’s surprisingly rare in practice, especially on large programmes, where the pressure to “get the requirements complete” pushes teams into specifying every edge case before anything runs.</p>
+
+<h2 id="why-it-pays">Why it pays</h2>
+
+<p><strong>You find the integration problems early.</strong> The happy path is the first thing that touches every system end to end, and that’s where the real surprises are: the API that doesn’t behave as documented, the reference data formatted differently in two places, the batch job that runs at the wrong time. Edge cases specified in isolation never touch an integration at all. Build the main route first and those problems surface in the first few weeks, not the last few months.</p>
+
+<p>I’ve seen what happens when it’s done the other way round. On one insurance claims project, the business owner was keen to prioritise the special cases, which by definition weren’t on the main route, and we went along with it. The result was that integration with the financial systems was left until last. When we finally came to it, we ran into trouble, and that trouble introduced delays. If the main route had been built first, the financial integration would have been part of it from the start, and the problem would have turned up while there was still time to absorb it.</p>
+
+<p>It’s also a reminder that the pull away from the happy path doesn’t only come from the delivery team. Sometimes it comes from the people paying for the work, for understandable reasons, and holding the line is part of the job.</p>
+
+<p><strong>You get something useful much sooner.</strong> A process that handles 80% of cases correctly is useful the day it goes live. A process that’s 100% specified and 0% built isn’t.</p>
+
+<p><strong>Real use tells you which exceptions matter.</strong> The edge cases people worry about in workshops are often not the ones that turn up in practice. Once the main route is live, you can see the actual exceptions, how often they occur, and which ones are worth building for.</p>
+
+<h2 id="the-hard-cases-belong-with-people">The hard cases belong with people</h2>
+
+<p>The obvious objection, especially in public services, is that the 20% are often the people who most need help: someone with complicated circumstances, an unusual history, a situation no rule anticipated. “Get the 80% working first” can sound like “leave the hard cases until later.”</p>
+
+<p>That’s not what I’m arguing. The hard cases shouldn’t be waiting for the system to catch up. They should go to people with the knowledge and experience to deal with them, on purpose, as part of the design.</p>
+
+<p>When I model a process, the exceptions don’t disappear. They become explicit exits: this case doesn’t fit the main route, so it goes to a person who can make a judgement. That exit is visible on the process diagram, it can be measured, and the case is handled by someone who can actually understand the situation, rather than being forced down a route built for somebody else, or failing silently somewhere nobody is looking.</p>
+
+<p>There’s a cost argument too. The last 20% of automation is often where most of the cost and risk sits: every rule and exception coded, tested and maintained for a handful of cases a year. As a rule of thumb, leaving genuine judgement calls to skilled people is frequently cheaper as well as better.</p>
+
+<h2 id="it-cant-all-be-technology">It can’t all be technology</h2>
+
+<p>There’s a lot of pressure at the moment to believe a system can do everything, and that every human step is a failure of automation. In my experience it’s the other way round. People and experience are what make any system or process work. The job of a good system is to take the routine volume off people’s plates, so their skills go where they’re actually needed.</p>
+
+<p>If you’re one of the people who handles the hard cases, this approach doesn’t design you out. It designs you in, as the part of the process that deals with what no rule anticipated.</p>
+
+<p>So: build the happy path first, find your integration problems while they’re cheap to fix, and design the hard cases to go to people deliberately. Not as a fallback. As the point.</p>
+
+<p><strong>That’s the joy of it: something real, working early, with the hard cases in the hands of people who know what they’re doing.</strong></p>
+
+  </div><hr>
+<p class="post-discuss">Thoughts on this? <a href="https://www.linkedin.com/in/sihickling">Find me on LinkedIn</a>.</p>
+<a class="u-url" href="/blog/2026/12/09/the-happy-path-leads-to-joy/" hidden></a>
+</article>
+
+      </div>
+    </main><footer class="site-footer h-card">
+  <data class="u-url" href="/"></data>
+  <div class="wrapper">
+    <div class="footer-col-wrapper">
+      <div class="footer-col footer-col-1">
+        <p class="footer-name p-name">Simon Hickling</p><ul class="social-media-list"><li><a href="https://www.linkedin.com/in/sihickling"><svg class="svg-icon"><use xlink:href="/assets/minima-social-icons.svg#linkedin"></use></svg> <span class="username">sihickling</span></a></li></ul>
+</div>
+      <div class="footer-col footer-col-3">
+        <p>Independent IT architecture notes from Yorkshire - on legacy modernisation, event-driven systems, and value for money in technology.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+
+</html>
