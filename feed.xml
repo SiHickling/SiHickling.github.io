@@ -1,4 +1,57 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://simon.hickling.me/feed.xml" rel="self" type="application/atom+xml" /><link href="https://simon.hickling.me/" rel="alternate" type="text/html" /><updated>2026-12-15T02:05:40+00:00</updated><id>https://simon.hickling.me/feed.xml</id><title type="html">Simon Hickling</title><subtitle>Independent IT architecture notes from Yorkshire - on legacy modernisation, event-driven systems, and value for money in technology.</subtitle><author><name>Simon Hickling</name></author><entry><title type="html">The happy path leads to joy</title><link href="https://simon.hickling.me/blog/2026/12/09/the-happy-path-leads-to-joy/" rel="alternate" type="text/html" title="The happy path leads to joy" /><published>2026-12-09T00:00:00+00:00</published><updated>2026-12-09T00:00:00+00:00</updated><id>https://simon.hickling.me/blog/2026/12/09/the-happy-path-leads-to-joy</id><content type="html" xml:base="https://simon.hickling.me/blog/2026/12/09/the-happy-path-leads-to-joy/"><![CDATA[<p>Anyone who has worked on a large IT project will recognise a meeting like this one. The process hasn’t been built yet. Nothing runs end to end. And the room is deep in a discussion about what should happen when a claim comes in on the same day the policy is cancelled, for a car that is sold mid-term.</p>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://simon.hickling.me/feed.xml" rel="self" type="application/atom+xml" /><link href="https://simon.hickling.me/" rel="alternate" type="text/html" /><updated>2026-12-16T02:28:18+00:00</updated><id>https://simon.hickling.me/feed.xml</id><title type="html">Simon Hickling</title><subtitle>Independent IT architecture notes from Yorkshire - on legacy modernisation, event-driven systems, and value for money in technology.</subtitle><author><name>Simon Hickling</name></author><entry><title type="html">Insourcing moves the decisions. It doesn’t improve them.</title><link href="https://simon.hickling.me/blog/2026/12/16/insourcing-moves-the-decisions/" rel="alternate" type="text/html" title="Insourcing moves the decisions. It doesn’t improve them." /><published>2026-12-16T00:00:00+00:00</published><updated>2026-12-16T00:00:00+00:00</updated><id>https://simon.hickling.me/blog/2026/12/16/insourcing-moves-the-decisions</id><content type="html" xml:base="https://simon.hickling.me/blog/2026/12/16/insourcing-moves-the-decisions/"><![CDATA[<p>Government is in the middle of what it calls the “biggest wave of insourcing in a generation”, alongside a push to cut spending on consultants and contractors. The cost case is real. A Commons committee found contractors in central government cost around three times as much per year as civil servants, and the Public Accounts Committee found government can’t even say accurately what it spends on consultants.</p>
+
+<p>But changing who employs the people doesn’t change the decisions they make, or the mistakes that follow. IT programmes aren’t sunk by payroll. They’re sunk by a handful of recurring decision failures, and I’ve met every one of them in systems I’ve worked on, across local government, housing, pensions, insurance and vehicle auctions. I haven’t always been in a position to fix them, but where I have, the fix never depended on how someone was paid.</p>
+
+<h2 id="1-buying-a-solution-instead-of-solving-a-problem">1. Buying a solution instead of solving a problem</h2>
+
+<p><strong>What it looks like:</strong> the brief names the answer. “We need a new system.” “We need a dashboard.”</p>
+
+<p><strong>What fixes it:</strong> On a claims processing system for an insurer, we modelled the business process in BPMN before automating any of it. A diagram that both the business and the engineers could read forced the argument about what the process actually was to happen on paper, early and cheaply, rather than in production.</p>
+
+<h2 id="2-replacing-everything-at-once">2. Replacing everything at once</h2>
+
+<p><strong>What it looks like:</strong> the legacy system is declared unfit, a full replacement is specified, and nothing works until everything works.</p>
+
+<p><strong>What fixes it:</strong> Replacement by integration. Instead of switching the old system off on a fixed date, new components are built around it and take over its work piece by piece, so the organisation is never betting everything on a single cutover. In my current role we’ve used this to improve the scale and reliability of specific features, without waiting for a full replacement.</p>
+
+<h2 id="3-pilots-that-prove-the-wrong-thing">3. Pilots that prove the wrong thing</h2>
+
+<p><strong>What it looks like:</strong> a small pilot succeeds, the national rollout fails, because the pilot was built in a way that was never going to scale.</p>
+
+<p><strong>What fixes it:</strong> in my current role we rebuilt a legacy n-tier system as an event-driven architecture designed to scale horizontally, then ran it in parallel against a mirror of existing clients’ data before any cutover. Because the pilot used the same architecture as the full system, its success actually meant something at scale. I’ve written about this in more detail <a href="/blog/2026/12/01/why-government-it-should-prove-architecture-not-just-pilots/">here</a>.</p>
+
+<h2 id="4-every-department-rebuilding-the-same-specialism">4. Every department rebuilding the same specialism</h2>
+
+<p><strong>What it looks like:</strong> each team has its own integration approach, its own reporting, its own half-staffed data function, and the numbers from one never quite match the numbers from another.</p>
+
+<p><strong>What fixes it:</strong> centralise by capability, partition by use. One set of message brokers carries every event. One analytics team does the BI, sitting alongside the business analysts who understand what the numbers mean, and trusted to present the data rather than having it reinterpreted further up the chain. The specialism stays deep because it’s kept together, and stays relevant because it sits next to the people it serves. I’ve seen the analytics side of this from the inside, as part of a dedicated BI team working across local government, housing and pensions.</p>
+
+<h2 id="5-lock-in-nobody-chose">5. Lock-in nobody chose</h2>
+
+<p><strong>What it looks like:</strong> ten years in, the department can’t change supplier, can’t get its own data out in a usable form, and can’t change a process without raising a change request.</p>
+
+<p><strong>What fixes it:</strong> owning the data rather than letting a system define it, so the system can be replaced without replacing everything you know. It’s a big enough topic that I’ll come back to it in a future post.</p>
+
+<h2 id="what-should-actually-come-in-house">What should actually come in-house</h2>
+
+<p>None of those fixes is a headcount decision. Each is a decision about how to frame a problem, structure a system or own your data. That’s the capability worth insourcing: people who can make those calls, and who can challenge a supplier who makes them badly.</p>
+
+<p>Agile delivery helps, but it speeds up whatever decisions you’re already making, good or bad. The National Audit Office’s own guidance says agile programmes still need the overall requirement and high-level design settled at the outset.</p>
+
+<p>So before moving a single role in-house, a department should be able to say who owns its architecture, its requirements and its data. If the answer is “nobody” or “the supplier”, insourcing will move the mistakes onto the payroll. It won’t stop them being made.</p>
+
+<p><strong>Insource the people who make the decisions, not just the people who carry them out.</strong></p>
+
+<hr />
+
+<p><em>Sources:</em></p>
+
+<ul>
+  <li><a href="https://www.computing.co.uk/news/2026/government/govt-insourcing-unit-public-sector-service-delivery">Government launches insourcing unit to overhaul public-sector service delivery</a>, Computing</li>
+  <li><a href="https://publications.parliament.uk/pa/cm5901/cmselect/cmpubacc/1521/report.html">Government’s use of external consultants</a>, Committee of Public Accounts, March 2026</li>
+  <li><a href="https://www.theregister.com/a/5264864">UK Home Office hikes tech consultant spend</a>, The Register, reporting the Science, Innovation and Technology Committee’s findings on contractor costs</li>
+  <li><a href="https://www.nao.org.uk/wp-content/uploads/2022/10/12282-Use-of-Agile-in-large-scale-digital-change-programmes-NAO.pdf">Use of Agile in large-scale digital change programmes</a>, National Audit Office, October 2022</li>
+</ul>]]></content><author><name>Simon Hickling</name></author><summary type="html"><![CDATA[Government is in the middle of what it calls the “biggest wave of insourcing in a generation”, alongside a push to cut spending on consultants and contractors. The cost case is real. A Commons committee found contractors in central government cost around three times as much per year as civil servants, and the Public Accounts Committee found government can’t even say accurately what it spends on consultants.]]></summary></entry><entry><title type="html">The happy path leads to joy</title><link href="https://simon.hickling.me/blog/2026/12/09/the-happy-path-leads-to-joy/" rel="alternate" type="text/html" title="The happy path leads to joy" /><published>2026-12-09T00:00:00+00:00</published><updated>2026-12-09T00:00:00+00:00</updated><id>https://simon.hickling.me/blog/2026/12/09/the-happy-path-leads-to-joy</id><content type="html" xml:base="https://simon.hickling.me/blog/2026/12/09/the-happy-path-leads-to-joy/"><![CDATA[<p>Anyone who has worked on a large IT project will recognise a meeting like this one. The process hasn’t been built yet. Nothing runs end to end. And the room is deep in a discussion about what should happen when a claim comes in on the same day the policy is cancelled, for a car that is sold mid-term.</p>
 
 <p>It’s a real case. It might even happen. But it’s being designed before the system can handle the case that happens thousands of times a day.</p>
 
