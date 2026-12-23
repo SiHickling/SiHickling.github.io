@@ -1,4 +1,46 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://simon.hickling.me/feed.xml" rel="self" type="application/atom+xml" /><link href="https://simon.hickling.me/" rel="alternate" type="text/html" /><updated>2026-12-22T14:18:32+00:00</updated><id>https://simon.hickling.me/feed.xml</id><title type="html">Simon Hickling</title><subtitle>Independent IT architecture notes from Yorkshire - on legacy modernisation, event-driven systems, and value for money in technology.</subtitle><author><name>Simon Hickling</name></author><entry><title type="html">Insourcing moves the decisions. It doesn’t improve them.</title><link href="https://simon.hickling.me/blog/2026/12/16/insourcing-moves-the-decisions/" rel="alternate" type="text/html" title="Insourcing moves the decisions. It doesn’t improve them." /><published>2026-12-16T00:00:00+00:00</published><updated>2026-12-16T00:00:00+00:00</updated><id>https://simon.hickling.me/blog/2026/12/16/insourcing-moves-the-decisions</id><content type="html" xml:base="https://simon.hickling.me/blog/2026/12/16/insourcing-moves-the-decisions/"><![CDATA[<p>Government is in the middle of what it calls the “biggest wave of insourcing in a generation”, alongside a push to cut spending on consultants and contractors. The cost case is real. A Commons committee found contractors in central government cost around three times as much per year as civil servants, and the Public Accounts Committee found government can’t even say accurately what it spends on consultants.</p>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://simon.hickling.me/feed.xml" rel="self" type="application/atom+xml" /><link href="https://simon.hickling.me/" rel="alternate" type="text/html" /><updated>2026-12-23T06:40:35+00:00</updated><id>https://simon.hickling.me/feed.xml</id><title type="html">Simon Hickling</title><subtitle>Independent IT architecture notes from Yorkshire - on legacy modernisation, event-driven systems, and value for money in technology.</subtitle><author><name>Simon Hickling</name></author><entry><title type="html">Santa’s list is data and a few rules</title><link href="https://simon.hickling.me/blog/2026/12/23/santas-list-is-data-and-a-few-rules/" rel="alternate" type="text/html" title="Santa’s list is data and a few rules" /><published>2026-12-23T00:00:00+00:00</published><updated>2026-12-23T00:00:00+00:00</updated><id>https://simon.hickling.me/blog/2026/12/23/santas-list-is-data-and-a-few-rules</id><content type="html" xml:base="https://simon.hickling.me/blog/2026/12/23/santas-list-is-data-and-a-few-rules/"><![CDATA[<p>It’s the time of year for lists, and Santa runs the best known one of all. Every child goes in, a year of behaviour is weighed up, and each one comes out Naughty or Nice. There’s an input, an output and a decision in between. If it launched today, it would be sold as AI.</p>
+
+<p>That’s my point for the last post before Christmas. Much of what gets called AI is one of two fairly ordinary things: a set of rules that someone wrote, or a model that learned its rules from past data. Often it’s both. Neither is magic, and both are only as good as what went into them.</p>
+
+<p>To show what I mean, I’ve built a small <a href="https://oneeyedcat.co.uk/demos/naughty-or-nice/">Naughty-or-Nice Classifier</a>. Tick a few deeds, get a verdict, then open it up and see what made the decision.</p>
+
+<h2 id="two-ways-to-make-the-list">Two ways to make the list</h2>
+
+<p><strong>Rules.</strong> Someone decides that sharing your sweets is worth two points, blaming the dog costs three, and a score of two or more gets you on the Nice list. Every step is written down. If a verdict looks wrong, you can find the line that caused it and argue about it.</p>
+
+<p><strong>A model.</strong> Nobody writes the points. Instead you give it a pile of past verdicts, each with the deeds that were recorded, and it works out its own weights to match them as closely as it can. The one in the demo learns from forty made-up cases, in your browser, in a fraction of a second.</p>
+
+<p>The model sounds cleverer. But look inside and it’s a list of numbers that came from data, plus a rule that says where Nice starts. Data and a few rules.</p>
+
+<h2 id="what-the-demo-shows">What the demo shows</h2>
+
+<p>The two engines agree most of the time. The interesting part is where they don’t.</p>
+
+<ul>
+  <li><strong>The model picks up the labeller’s taste.</strong> The elf who judged the past cases really didn’t like singing. Nobody wrote that down as a rule, but the model learned it anyway, so a child who helped with the washing up and sang the same carol forty times is Nice by the rules and Naughty by the model.</li>
+  <li><strong>A model can’t learn a policy it has never seen.</strong> The rules include one deliberate override: feed the cat without being asked and you’re Nice, whatever else happened. The model knows nothing about that decision. It only knows how a handful of past cat feeders were judged.</li>
+  <li><strong>Small data teaches odd lessons.</strong> In forty cases, going to bed on time happened to turn up alongside naughty deeds more often than not, so the model gives it a negative weight. Nobody believes that. The data just said so.</li>
+  <li><strong>A model always has an opinion.</strong> Tick nothing at all and the rules send the case to a senior elf. The model still gives a confident answer, because it has no way of saying “I don’t know” unless someone builds one in.</li>
+</ul>
+
+<p>None of this means models are bad. They can find patterns a person would never write down, and at scale that is genuinely useful. Larger models than this one work on the same footing: what they know came from their data, and the products built on them still wrap them in rules about what counts as a yes.</p>
+
+<h2 id="questions-worth-asking">Questions worth asking</h2>
+
+<p>So if someone offers you an AI that will sort your cases, score your applicants or prioritise your workload, the useful questions aren’t about the algorithm. They’re about the data and the rules around it.</p>
+
+<ul>
+  <li>What data did it learn from, and who decided the right answers in that data?</li>
+  <li>Which rules sit around it: thresholds, overrides, exceptions? Who wrote them, and who can change them?</li>
+  <li>What does it do when it isn’t sure? Does anything go to a person?</li>
+  <li>For a single decision, can it show you why?</li>
+</ul>
+
+<p>If those questions get clear answers, you’re in a good position whichever kind of engine is underneath. If they don’t, the cleverness of the model won’t save you.</p>
+
+<p>Have a go with the <a href="https://oneeyedcat.co.uk/demos/naughty-or-nice/">demo</a>, and have a very happy Christmas.</p>
+
+<p><strong>If it can’t show its workings, it shouldn’t be writing the list.</strong></p>]]></content><author><name>Simon Hickling</name></author><summary type="html"><![CDATA[It’s the time of year for lists, and Santa runs the best known one of all. Every child goes in, a year of behaviour is weighed up, and each one comes out Naughty or Nice. There’s an input, an output and a decision in between. If it launched today, it would be sold as AI.]]></summary></entry><entry><title type="html">Insourcing moves the decisions. It doesn’t improve them.</title><link href="https://simon.hickling.me/blog/2026/12/16/insourcing-moves-the-decisions/" rel="alternate" type="text/html" title="Insourcing moves the decisions. It doesn’t improve them." /><published>2026-12-16T00:00:00+00:00</published><updated>2026-12-16T00:00:00+00:00</updated><id>https://simon.hickling.me/blog/2026/12/16/insourcing-moves-the-decisions</id><content type="html" xml:base="https://simon.hickling.me/blog/2026/12/16/insourcing-moves-the-decisions/"><![CDATA[<p>Government is in the middle of what it calls the “biggest wave of insourcing in a generation”, alongside a push to cut spending on consultants and contractors. The cost case is real. A Commons committee found contractors in central government cost around three times as much per year as civil servants, and the Public Accounts Committee found government can’t even say accurately what it spends on consultants.</p>
 
 <p>But changing who employs the people doesn’t change the decisions they make, or the mistakes that follow. IT programmes aren’t sunk by payroll. They’re sunk by a handful of recurring decision failures, and I’ve met every one of them in systems I’ve worked on, across local government, housing, pensions, insurance and vehicle auctions. I haven’t always been in a position to fix them, but where I have, the fix never depended on how someone was paid.</p>
 
